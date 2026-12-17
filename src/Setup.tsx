@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { uid, type Settings } from './game';
+import { useInstallPrompt } from './install';
 
 export interface RosterPlayer {
   id: string;
@@ -27,6 +28,7 @@ export function SetupScreen({
   const [teamSize, setTeamSize] = useState(initial.teamSize ?? 1);
   const [newName, setNewName] = useState('');
   const [manage, setManage] = useState(false);
+  const install = useInstallPrompt();
 
   const nameOf = (id: string) => roster.find((p) => p.id === id)?.name ?? '?';
   const available = roster.filter((p) => !selected.includes(p.id)).sort((a, b) => a.name.localeCompare(b.name));
@@ -80,7 +82,13 @@ export function SetupScreen({
   return (
     <main className="setup">
       <div className="topbar">
-        <span />
+        {install ? (
+          <button className="secondary" onClick={install}>
+            📲 Installeer app
+          </button>
+        ) : (
+          <span />
+        )}
         <button className="secondary" onClick={onStats}>
           📊 Statistieken
         </button>
